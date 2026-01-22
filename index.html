@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Entropy-Driven Operating Mechanics — Textbook</title>
+
+  <!-- Bootstrap 5 (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    :root { --maxw: 1100px; }
+    body { background: #f7f7fb; }
+    .container-max { max-width: var(--maxw); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .chapter-title { letter-spacing: .02em; }
+    .smallcaps { font-variant: small-caps; letter-spacing: .04em; }
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+      background: rgba(247,247,251,.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .callout {
+      border-left: .35rem solid rgba(0,0,0,.15);
+      background: rgba(255,255,255,.9);
+    }
+    .badge-soft {
+      background: rgba(13,110,253,.1);
+      color: #0d6efd;
+      border: 1px solid rgba(13,110,253,.2);
+      font-weight: 600;
+    }
+    .badge-soft-2 {
+      background: rgba(25,135,84,.1);
+      color: #198754;
+      border: 1px solid rgba(25,135,84,.2);
+      font-weight: 600;
+    }
+    .badge-soft-3 {
+      background: rgba(220,53,69,.1);
+      color: #dc3545;
+      border: 1px solid rgba(220,53,69,.2);
+      font-weight: 600;
+    }
+    .toc a { text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .card { border: 1px solid rgba(0,0,0,.08); }
+    .card-header { background: rgba(255,255,255,.9); }
+    .table thead th { background: rgba(13,110,253,.06); }
+    .kpi {
+      border: 1px dashed rgba(0,0,0,.18);
+      background: rgba(255,255,255,.85);
+      border-radius: 1rem;
+      padding: 1rem;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top / Sticky Nav -->
+  <div class="sticky-nav">
+    <div class="container container-max py-2 d-flex align-items-center justify-content-between gap-3 flex-wrap">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge badge-soft mono">EDOM</span>
+        <div class="fw-semibold">Entropy-Driven Operating Mechanics</div>
+        <span class="text-muted small d-none d-md-inline">A textbook theory of internal & external system stability</span>
+      </div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <a class="btn btn-sm btn-outline-primary" href="#toc">Contents</a>
+        <a class="btn btn-sm btn-outline-secondary" href="#axioms">Axioms</a>
+        <a class="btn btn-sm btn-outline-secondary" href="#examples">Examples</a>
+        <a class="btn btn-sm btn-outline-secondary" href="#misapplications">Misapplications</a>
+        <a class="btn btn-sm btn-primary" href="#theorem">Theorem</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container container-max py-4">
+    <!-- Cover -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body p-4 p-md-5">
+        <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+          <div>
+            <h1 class="display-6 mb-2">Entropy-Driven Operating Mechanics</h1>
+            <p class="lead mb-0 text-muted">
+              A textbook theory of how individuals and human systems stabilize (or don’t) under noise.
+            </p>
+          </div>
+          <div class="text-md-end">
+            <div class="small text-muted">Format</div>
+            <div class="fw-semibold">Bootstrap cards, tabs, and structured chapters</div>
+          </div>
+        </div>
+
+        <hr class="my-4" />
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="kpi">
+              <div class="small text-muted">Core Object</div>
+              <div class="fw-semibold">Entropy gradients</div>
+              <div class="text-muted small">Unresolved possibilities + emotional residue + ambiguity</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="kpi">
+              <div class="small text-muted">Core Operation</div>
+              <div class="fw-semibold">Collapse</div>
+              <div class="text-muted small">Irreversible reduction of possibility space</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="kpi">
+              <div class="small text-muted">Core Outcome</div>
+              <div class="fw-semibold">Low-residue stability</div>
+              <div class="text-muted small">Signal sorted early, noise decays cheaply</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert callout mt-4 mb-0">
+          <div class="d-flex align-items-start gap-2">
+            <div class="mono">NOTE</div>
+            <div>
+              This is a theory of mechanics, not values. It does not tell you what to want.
+              It explains what happens to systems that generate noise and delay collapse.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOC -->
+    <div id="toc" class="card shadow-sm mb-4">
+      <div class="card-header py-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="fw-semibold chapter-title">Contents</div>
+          <span class="badge badge-soft-2">8 Chapters</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row g-3 toc">
+          <div class="col-md-6">
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item"><a href="#preface">Preface</a></li>
+              <li class="list-group-item"><a href="#definitions">Chapter 1 — Fundamental Definitions</a></li>
+              <li class="list-group-item"><a href="#axioms">Chapter 2 — The Axioms</a></li>
+              <li class="list-group-item"><a href="#dependencies">Chapter 3 — Dependency Structure</a></li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item"><a href="#example1">Chapter 4 — Worked Example I (Internal Entropy Dominant)</a></li>
+              <li class="list-group-item"><a href="#example2">Chapter 5 — Worked Example II (External Entropy Dominant)</a></li>
+              <li class="list-group-item"><a href="#comparison">Chapter 6 — Comparative Analysis</a></li>
+              <li class="list-group-item"><a href="#misapplications">Chapter 7 — Common Misapplications</a></li>
+              <li class="list-group-item"><a href="#theorem">Chapter 8 — Derived Theorem</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <div class="small text-muted">Navigation</div>
+          <p class="mb-0 text-muted">
+            Use the tabs below to read chapter-by-chapter, or jump using the buttons in the top bar.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs: Chapters -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-header">
+        <ul class="nav nav-tabs card-header-tabs" id="chaptersTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-preface" data-bs-toggle="tab" data-bs-target="#pane-preface" type="button" role="tab">Preface</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-def" data-bs-toggle="tab" data-bs-target="#pane-def" type="button" role="tab">Definitions</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-axioms" data-bs-toggle="tab" data-bs-target="#pane-axioms" type="button" role="tab">Axioms</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-deps" data-bs-toggle="tab" data-bs-target="#pane-deps" type="button" role="tab">Dependencies</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-ex1" data-bs-toggle="tab" data-bs-target="#pane-ex1" type="button" role="tab">Example I</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-ex2" data-bs-toggle="tab" data-bs-target="#pane-ex2" type="button" role="tab">Example II</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-compare" data-bs-toggle="tab" data-bs-target="#pane-compare" type="button" role="tab">Compare</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-mis" data-bs-toggle="tab" data-bs-target="#pane-mis" type="button" role="tab">Misapplications</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-theorem" data-bs-toggle="tab" data-bs-target="#pane-theorem" type="button" role="tab">Theorem</button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card-body">
+        <div class="tab-content" id="chaptersTabContent">
+
+          <!-- Preface Pane -->
+          <div class="tab-pane fade show active" id="pane-preface" role="tabpanel" aria-labelledby="tab-preface">
+            <div id="preface" class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <h2 class="h4 mb-0">Preface</h2>
+              <span class="badge badge-soft">Non-moral mechanics</span>
+            </div>
+
+            <div class="card mb-3">
+              <div class="card-body">
+                <p class="mb-2">
+                  This text presents a <span class="fw-semibold">theory of mechanics</span>, not values, beliefs, or prescriptions for happiness.
+                </p>
+                <ul class="mb-3">
+                  <li>It does <span class="fw-semibold">not</span> tell you what you should want.</li>
+                  <li>It does <span class="fw-semibold">not</span> optimize for harmony, empathy, or morality.</li>
+                  <li>It explains <span class="fw-semibold">what happens</span> when human systems operate under noise.</li>
+                </ul>
+                <p class="mb-0">
+                  The theory applies equally to individuals, teams, leadership structures, and long-running personal lives. It assumes one thing only:
+                  <span class="fw-semibold">Humans are entropy-generating systems.</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="alert callout mb-0">
+              <div class="d-flex align-items-start gap-2">
+                <div class="mono">SCOPE</div>
+                <div>
+                  Applies to individuals and human systems (families, teams, organizations). It does not attempt clinical diagnosis or moral judgment.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Definitions Pane -->
+          <div class="tab-pane fade" id="pane-def" role="tabpanel" aria-labelledby="tab-def">
+            <div id="definitions" class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <h2 class="h4 mb-0">Chapter 1 — Fundamental Definitions</h2>
+              <span class="badge badge-soft-2">Precision layer</span>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header fw-semibold">Core Terms</div>
+                  <div class="card-body">
+                    <dl class="row mb-0">
+                      <dt class="col-sm-4">Entropy (E)</dt>
+                      <dd class="col-sm-8">Accumulation of unresolved possibilities, emotional residue, interpretive ambiguity, deferred decisions.</dd>
+
+                      <dt class="col-sm-4">Noise</dt>
+                      <dd class="col-sm-8">Input or activity that consumes energy without constraining action space.</dd>
+
+                      <dt class="col-sm-4">Signal</dt>
+                      <dd class="col-sm-8">Information that meaningfully constrains action or decision space.</dd>
+
+                      <dt class="col-sm-4">Collapse</dt>
+                      <dd class="col-sm-8">Irreversible reduction of possibility space via decision, boundary, or constraint.</dd>
+
+                      <dt class="col-sm-4">State</dt>
+                      <dd class="col-sm-8">A stable condition requiring minimal ongoing energy to maintain.</dd>
+
+                      <dt class="col-sm-4">Residue</dt>
+                      <dd class="col-sm-8">Lingering cognitive or emotional load after events or interactions.</dd>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header fw-semibold">Quick Intuition Checks</div>
+                  <div class="card-body">
+                    <ul class="mb-3">
+                      <li>If your mind is busy but nothing changes, that is <span class="fw-semibold">entropy work</span>.</li>
+                      <li>If a choice does not reduce future thinking, it is <span class="fw-semibold">not a collapse</span>.</li>
+                      <li>If you “need” to explain unprompted, you are likely <span class="fw-semibold">leaking residue</span>.</li>
+                    </ul>
+                    <div class="alert callout mb-0">
+                      <div class="d-flex align-items-start gap-2">
+                        <div class="mono">RULE</div>
+                        <div>
+                          A decision that remains emotionally negotiable is not a decision. It is a delay with paperwork.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Axioms Pane -->
+          <div class="tab-pane fade" id="pane-axioms" role="tabpanel" aria-labelledby="tab-axioms">
+            <div id="axioms" class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <h2 class="h4 mb-0">Chapter 2 — The Axioms</h2>
+              <span class="badge badge-soft-3">Load-bearing</span>
+            </div>
+
+            <div class="accordion" id="axiomsAccordion">
+
+              <!-- Axiom 1 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="ax1h">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#ax1" aria-expanded="true" aria-controls="ax1">
+                    <span class="fw-semibold me-2">Axiom 1:</span> Entropy Is the Default State
+                  </button>
+                </h2>
+                <div id="ax1" class="accordion-collapse collapse show" aria-labelledby="ax1h" data-bs-parent="#axiomsAccordion">
+                  <div class="accordion-body">
+                    <div class="row g-3">
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft me-2">Statement</span></div>
+                          <div class="card-body">
+                            In the absence of deliberate constraint, all human systems drift toward higher entropy.
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft-2 me-2">Explanation</span></div>
+                          <div class="card-body">
+                            Human cognition continuously generates interpretations, hypotheticals, and emotional responses. Without boundaries,
+                            accumulation degrades operability.
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft-2 me-2">Examples</span></div>
+                          <div class="card-body">
+                            <ul class="mb-0">
+                              <li>Agenda-less meetings expand in scope and emotion.</li>
+                              <li>Undefined roles create conflict without clear fault.</li>
+                              <li>Open-ended plans accumulate anxiety, not progress.</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft-3 me-2">Failure Conditions</span></div>
+                          <div class="card-body">
+                            <ul class="mb-0">
+                              <li>Over-structuring trivial systems (rigidity).</li>
+                              <li>Suppression mistaken for constraint (hidden buildup).</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-12">
+                        <div class="alert callout mb-0">
+                          <div class="d-flex align-items-start gap-2">
+                            <div class="mono">STATE</div>
+                            <div><span class="fw-semibold">Bounded Instability:</span> the system moves, but within defined limits.</div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Axiom 2 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="ax2h">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ax2" aria-expanded="false" aria-controls="ax2">
+                    <span class="fw-semibold me-2">Axiom 2:</span> Internal Entropy Precedes External Disorder
+                  </button>
+                </h2>
+                <div id="ax2" class="accordion-collapse collapse" aria-labelledby="ax2h" data-bs-parent="#axiomsAccordion">
+                  <div class="accordion-body">
+                    <div class="row g-3">
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft me-2">Statement</span></div>
+                          <div class="card-body">
+                            Unresolved internal entropy manifests as external behavioral noise.
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft-2 me-2">Explanation</span></div>
+                          <div class="card-body">
+                            Unexamined emotion and self-deception seek discharge through behavior:
+                            over-talking, emotional signaling, control attempts, and oscillation.
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft-2 me-2">Examples</span></div>
+                          <div class="card-body">
+                            <ul class="mb-0">
+                              <li>Leaders switching between authority and appeasement.</li>
+                              <li>Individuals oversharing to stabilize identity.</li>
+                              <li>Conflicts escalating without a concrete cause.</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft-3 me-2">Failure Conditions</span></div>
+                          <div class="card-body">
+                            <ul class="mb-0">
+                              <li>Public introspection (credibility loss).</li>
+                              <li>External enforcement without internal clarity (brittleness).</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-12">
+                        <div class="alert callout mb-0">
+                          <div class="d-flex align-items-start gap-2">
+                            <div class="mono">STATE</div>
+                            <div><span class="fw-semibold">Internal Coherence:</span> behavior is no longer compensatory.</div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Axiom 3 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="ax3h">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ax3" aria-expanded="false" aria-controls="ax3">
+                    <span class="fw-semibold me-2">Axiom 3:</span> Decisions Are Entropy Collapse Events
+                  </button>
+                </h2>
+                <div id="ax3" class="accordion-collapse collapse" aria-labelledby="ax3h" data-bs-parent="#axiomsAccordion">
+                  <div class="accordion-body">
+                    <div class="row g-3">
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft me-2">Statement</span></div>
+                          <div class="card-body">
+                            A decision is valid only if it irreversibly collapses possibility space.
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft-2 me-2">Explanation</span></div>
+                          <div class="card-body">
+                            Reversible decisions preserve entropy while simulating action. A real decision reduces future thinking and negotiation surface.
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft-2 me-2">Examples</span></div>
+                          <div class="card-body">
+                            <ul class="mb-0">
+                              <li>“We’ll revisit this later” (deferred cost).</li>
+                              <li>“We are doing this for 6 months” (collapse).</li>
+                              <li>“Exceptions allowed” (cosmetic reversibility).</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft-3 me-2">Failure Conditions</span></div>
+                          <div class="card-body">
+                            <ul class="mb-0">
+                              <li>Premature collapse (bad constraints).</li>
+                              <li>Cosmetic reversibility (authority erosion).</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-12">
+                        <div class="alert callout mb-0">
+                          <div class="d-flex align-items-start gap-2">
+                            <div class="mono">STATE</div>
+                            <div><span class="fw-semibold">Operational Finality:</span> energy shifts from deliberation to execution.</div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Axiom 4 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="ax4h">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ax4" aria-expanded="false" aria-controls="ax4">
+                    <span class="fw-semibold me-2">Axiom 4:</span> Explanation Follows Collapse
+                  </button>
+                </h2>
+                <div id="ax4" class="accordion-collapse collapse" aria-labelledby="ax4h" data-bs-parent="#axiomsAccordion">
+                  <div class="accordion-body">
+                    <div class="row g-3">
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft me-2">Statement</span></div>
+                          <div class="card-body">
+                            Explanation before collapse increases entropy; explanation after collapse transmits structure.
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft-2 me-2">Explanation</span></div>
+                          <div class="card-body">
+                            Pre-decision explanation invites negotiation and lobbying. Post-decision explanation orients action and reduces coordination friction.
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft-2 me-2">Examples</span></div>
+                          <div class="card-body">
+                            <ul class="mb-0">
+                              <li>Reorg explained early triggers resistance.</li>
+                              <li>Policy explained after adoption stabilizes execution.</li>
+                              <li>Announcing “why” too early creates a debate forum.</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft-3 me-2">Failure Conditions</span></div>
+                          <div class="card-body">
+                            <ul class="mb-0">
+                              <li>No explanation at all (alienation).</li>
+                              <li>Over-explanation (reopening collapse).</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-12">
+                        <div class="alert callout mb-0">
+                          <div class="d-flex align-items-start gap-2">
+                            <div class="mono">STATE</div>
+                            <div><span class="fw-semibold">Directional Alignment:</span> people may disagree, but can act coherently.</div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Axiom 5 -->
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="ax5h">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ax5" aria-expanded="false" aria-controls="ax5">
+                    <span class="fw-semibold me-2">Axiom 5:</span> Reversal Has a Non-Linear Cost Curve
+                  </button>
+                </h2>
+                <div id="ax5" class="accordion-collapse collapse" aria-labelledby="ax5h" data-bs-parent="#axiomsAccordion">
+                  <div class="accordion-body">
+                    <div class="row g-3">
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft me-2">Statement</span></div>
+                          <div class="card-body">
+                            The cost of reversing a collapse increases non-linearly with time and exposure.
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft-2 me-2">Explanation</span></div>
+                          <div class="card-body">
+                            Each reversal reintroduces entropy and weakens future authority. Early reversals are recoverable; late reversals damage trust and identity.
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft-2 me-2">Examples</span></div>
+                          <div class="card-body">
+                            <ul class="mb-0">
+                              <li>Boundary erosion through repeated exceptions.</li>
+                              <li>Policy flip-flops reducing credibility.</li>
+                              <li>Identity oscillation causing chronic residue.</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-lg-6">
+                        <div class="card h-100">
+                          <div class="card-header"><span class="badge badge-soft-3 me-2">Failure Conditions</span></div>
+                          <div class="card-body">
+                            <ul class="mb-0">
+                              <li>Dogmatic non-reversal (system damage).</li>
+                              <li>Hidden reversals (covert entropy).</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-12">
+                        <div class="alert callout mb-0">
+                          <div class="d-flex align-items-start gap-2">
+                            <div class="mono">STATE</div>
+                            <div><span class="fw-semibold">Temporal Stability:</span> the system trusts time-based commitments.</div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- /accordion -->
+          </div>
+
+          <!-- Dependencies Pane -->
+          <div class="tab-pane fade" id="pane-deps" role="tabpanel" aria-labelledby="tab-deps">
+            <div id="dependencies" class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <h2 class="h4 mb-0">Chapter 3 — Dependency Structure</h2>
+              <span class="badge badge-soft-2">Graph</span>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header fw-semibold">Dependency Table</div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-sm align-middle mb-0">
+                        <thead>
+                          <tr>
+                            <th>Axiom</th>
+                            <th>Depends On</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr><td>Axiom 1</td><td>None</td></tr>
+                          <tr><td>Axiom 2</td><td>Axiom 1</td></tr>
+                          <tr><td>Axiom 3</td><td>Axiom 2</td></tr>
+                          <tr><td>Axiom 4</td><td>Axiom 3</td></tr>
+                          <tr><td>Axiom 5</td><td>Axiom 3 &amp; Axiom 4</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p class="text-muted small mt-3 mb-0">
+                      Axioms 1 and 2 can operate independently. Axioms 3–5 require internal coherence to avoid coercion, oscillation, or brittle collapse.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header fw-semibold">Operational Reading</div>
+                  <div class="card-body">
+                    <ul class="mb-3">
+                      <li><span class="fw-semibold">Axiom 1</span> establishes boundaries.</li>
+                      <li><span class="fw-semibold">Axiom 2</span> prevents leakage (internal before external).</li>
+                      <li><span class="fw-semibold">Axiom 3</span> executes collapse (real decisions).</li>
+                      <li><span class="fw-semibold">Axiom 4</span> transmits structure (explanation timing).</li>
+                      <li><span class="fw-semibold">Axiom 5</span> stabilizes across time (reversal costs).</li>
+                    </ul>
+                    <div class="alert callout mb-0">
+                      <div class="d-flex align-items-start gap-2">
+                        <div class="mono">TIP</div>
+                        <div>
+                          If you try to “be decisive” without Axiom 2, you get force. Not stability.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Example I Pane -->
+          <div class="tab-pane fade" id="pane-ex1" role="tabpanel" aria-labelledby="tab-ex1">
+            <div id="examples" class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <h2 id="example1" class="h4 mb-0">Chapter 4 — Worked Example I</h2>
+              <span class="badge badge-soft-3">Internal entropy dominant</span>
+            </div>
+
+            <div class="card mb-3">
+              <div class="card-header fw-semibold">Scenario</div>
+              <div class="card-body">
+                <p class="mb-0">
+                  A person confused most of their life with identity unbounded. Noise treated as existential.
+                  Default state: full performance, extra force and load, emotional communication.
+                </p>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header fw-semibold">Initial Conditions</div>
+                  <div class="card-body">
+                    <ul class="mb-0">
+                      <li>Chronic identity confusion (“Who am I?”)</li>
+                      <li>High-effort baseline (“I must perform”)</li>
+                      <li>Emotional communication as default</li>
+                      <li>Excessive introspection</li>
+                      <li>Over-responsibility for uncontrollable outcomes</li>
+                      <li>Noise interpreted as signal (disagreement = rejection, silence = danger)</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header fw-semibold">System Characterization</div>
+                  <div class="card-body">
+                    <ul class="mb-0">
+                      <li>Entropy source is internal</li>
+                      <li>Stabilization attempted via continuous output</li>
+                      <li>Emotional expression functions as entropy exhaust</li>
+                      <li>High throughput, low regulation</li>
+                    </ul>
+                    <div class="alert callout mt-3 mb-0">
+                      <div class="d-flex align-items-start gap-2">
+                        <div class="mono">NOTE</div>
+                        <div>
+                          Not weakness. Overclocking without a regulator.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header fw-semibold">Axiom Application (End-to-End)</div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle">
+                    <thead>
+                      <tr>
+                        <th style="width: 16%">Axiom</th>
+                        <th style="width: 28%">Intervention</th>
+                        <th style="width: 28%">What Changes</th>
+                        <th style="width: 28%">State Achieved</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><span class="fw-semibold">Axiom 1</span></td>
+                        <td>Reclassify confusion as default of unconstrained systems.</td>
+                        <td>Noise stops being existential; effort drops slightly.</td>
+                        <td><span class="fw-semibold">Bounded Awareness</span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="fw-semibold">Axiom 2</span></td>
+                        <td>Private audit before any emotional communication.</td>
+                        <td>Emotional exhaust closes; many emotions dissolve without discharge.</td>
+                        <td><span class="fw-semibold">Internal Coherence</span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="fw-semibold">Axiom 3</span></td>
+                        <td>Introduce real collapse decisions (e.g., “no explaining unless asked” for 30 days).</td>
+                        <td>Performance load drops; identity compresses.</td>
+                        <td><span class="fw-semibold">Operational Finality</span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="fw-semibold">Axiom 4</span></td>
+                        <td>Explanation is transmission only; never pre-emptive defense.</td>
+                        <td>Conversations shorten; fewer spikes; misreads decay.</td>
+                        <td><span class="fw-semibold">Directional Alignment</span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="fw-semibold">Axiom 5</span></td>
+                        <td>Track reversal urges and their costs; avoid reopening closed states.</td>
+                        <td>Oscillation becomes obviously expensive; reversals reduce.</td>
+                        <td><span class="fw-semibold">Temporal Stability</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="alert callout mb-0">
+                  <div class="d-flex align-items-start gap-2">
+                    <div class="mono">RESULT</div>
+                    <div>
+                      <span class="fw-semibold">Zero-residue signal sorting:</span>
+                      noise is recognized early and ignored cheaply; signal arrives quietly and is acted on cleanly.
+                      Emotional expression exists, but is optional, not compulsory exhaust.
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Example II Pane -->
+          <div class="tab-pane fade" id="pane-ex2" role="tabpanel" aria-labelledby="tab-ex2">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <h2 id="example2" class="h4 mb-0">Chapter 5 — Worked Example II</h2>
+              <span class="badge badge-soft">External entropy dominant</span>
+            </div>
+
+            <div class="card mb-3">
+              <div class="card-header fw-semibold">Scenario</div>
+              <div class="card-body">
+                <p class="mb-0">
+                  A competent individual with stable identity operates inside a chaotic organization producing constant noise:
+                  shifting priorities, unclear authority, and political signaling.
+                </p>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header fw-semibold">Initial Conditions</div>
+                  <div class="card-body">
+                    <ul class="mb-0">
+                      <li>High capability; clear personal identity</li>
+                      <li>Environment generates noise: shifting priorities, fuzzy ownership</li>
+                      <li>Communication dominated by signaling, not constraints</li>
+                      <li>Risk of burnout from absorbing external entropy</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header fw-semibold">Goal</div>
+                  <div class="card-body">
+                    <ul class="mb-0">
+                      <li>Achieve local stability without reforming the entire environment</li>
+                      <li>Reduce cognitive drain and prevent emotional uptake</li>
+                      <li>Maintain execution continuity under noise</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header fw-semibold">Axiom Application (Summary)</div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle mb-3">
+                    <thead>
+                      <tr>
+                        <th style="width: 16%">Axiom</th>
+                        <th>Effect in Chaotic Org</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><span class="fw-semibold">Axiom 1</span></td>
+                        <td>Introduce external boundaries: time-boxed meetings, scope gates, role clarity for your domain.</td>
+                      </tr>
+                      <tr>
+                        <td><span class="fw-semibold">Axiom 2</span></td>
+                        <td>Refuse to absorb external chaos emotionally; internal audit prevents contagion.</td>
+                      </tr>
+                      <tr>
+                        <td><span class="fw-semibold">Axiom 3</span></td>
+                        <td>Make local irreversible decisions where you have authority: “This stays for two releases.”</td>
+                      </tr>
+                      <tr>
+                        <td><span class="fw-semibold">Axiom 4</span></td>
+                        <td>Explain only after decisions: transmit constraints; avoid debate forums.</td>
+                      </tr>
+                      <tr>
+                        <td><span class="fw-semibold">Axiom 5</span></td>
+                        <td>Hold decisions across time; prevent flip-flops from org turbulence.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="alert callout mb-0">
+                  <div class="d-flex align-items-start gap-2">
+                    <div class="mono">RESULT</div>
+                    <div>
+                      <span class="fw-semibold">Local stability inside global noise:</span>
+                      predictable execution, reduced burnout, and preserved authority without needing to “fix” the whole organization.
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Compare Pane -->
+          <div class="tab-pane fade" id="pane-compare" role="tabpanel" aria-labelledby="tab-compare">
+            <div id="comparison" class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <h2 class="h4 mb-0">Chapter 6 — Comparative Analysis</h2>
+              <span class="badge badge-soft-2">Two-case contrast</span>
+            </div>
+
+            <div class="card">
+              <div class="card-header fw-semibold">Comparison Table</div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th>Dimension</th>
+                        <th>Example I — Internal Entropy</th>
+                        <th>Example II — External Entropy</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Entropy Source</td>
+                        <td>Internal (identity diffusion, existential noise)</td>
+                        <td>External (organizational turbulence)</td>
+                      </tr>
+                      <tr>
+                        <td>Primary Risk</td>
+                        <td>Identity oscillation, residue accumulation</td>
+                        <td>Burnout, decision fatigue, authority erosion</td>
+                      </tr>
+                      <tr>
+                        <td>Key Intervention</td>
+                        <td>Internal audit before communication</td>
+                        <td>Boundary enforcement + local collapse</td>
+                      </tr>
+                      <tr>
+                        <td>Dominant Failure Mode</td>
+                        <td>Oversharing, performance-as-identity</td>
+                        <td>Absorbing chaos, reactive reversals</td>
+                      </tr>
+                      <tr>
+                        <td>Outcome</td>
+                        <td>Zero-residue signal sorting; identity stabilizes</td>
+                        <td>Local stability; predictable execution under noise</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="alert callout mt-3 mb-0">
+                  <div class="d-flex align-items-start gap-2">
+                    <div class="mono">INSIGHT</div>
+                    <div>
+                      Same axioms. Different entropy sources. Same mechanical end-state: stability, low residue, and early signal detection.
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Misapplications Pane -->
+          <div class="tab-pane fade" id="pane-mis" role="tabpanel" aria-labelledby="tab-mis">
+            <div id="misapplications" class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <h2 class="h4 mb-0">Chapter 7 — Common Misapplications</h2>
+              <span class="badge badge-soft-3">Failure patterns</span>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header fw-semibold">Category: Sequence Violations</div>
+                  <div class="card-body">
+                    <ul class="mb-0">
+                      <li><span class="fw-semibold">Axiom 3 without Axiom 2:</span> force masquerading as decisiveness.</li>
+                      <li><span class="fw-semibold">Axiom 4 before Axiom 3:</span> explanation becomes debate fuel.</li>
+                      <li><span class="fw-semibold">Axiom 5 without Axiom 4:</span> rigidity without transmission (alienation).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header fw-semibold">Category: Misreadings</div>
+                  <div class="card-body">
+                    <ul class="mb-0">
+                      <li><span class="fw-semibold">Silence = clarity:</span> sometimes it’s avoidance (hidden entropy).</li>
+                      <li><span class="fw-semibold">Irreversibility = ideology:</span> leads to brittleness.</li>
+                      <li><span class="fw-semibold">No explanation:</span> not “mechanical,” just socially expensive.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="alert callout mb-0">
+                  <div class="d-flex align-items-start gap-2">
+                    <div class="mono">FIX</div>
+                    <div>
+                      If an axiom “makes you worse,” you likely skipped its prerequisite or used it as a personality costume.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Theorem Pane -->
+          <div class="tab-pane fade" id="pane-theorem" role="tabpanel" aria-labelledby="tab-theorem">
+            <div id="theorem" class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <h2 class="h4 mb-0">Chapter 8 — Derived Theorem</h2>
+              <span class="badge badge-soft-2">Result</span>
+            </div>
+
+            <div class="card mb-3">
+              <div class="card-body p-4">
+                <div class="small text-muted mb-2">Derived Theorem</div>
+                <blockquote class="blockquote mb-0">
+                  <p class="mb-0">
+                    Sustainable stability in human systems arises not from effort, emotion, or persuasion,
+                    but from correct sequencing of entropy recognition, collapse, and transmission.
+                  </p>
+                </blockquote>
+              </div>
+            </div>
+
+            <div class="alert callout mb-0">
+              <div class="d-flex align-items-start gap-2">
+                <div class="mono">CLOSE</div>
+                <div>
+                  This theory often feels “cold” because it removes emotional bargaining and narrative comfort.
+                  Its output is humane: low residue, low exhaustion, high repeatability.
+                  People do not fail morally. They fail mechanically.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /tab-content -->
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center text-muted small py-3">
+      <span class="mono">EDOM</span> · Entropy-Driven Operating Mechanics · Bootstrap 5 HTML layout
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
